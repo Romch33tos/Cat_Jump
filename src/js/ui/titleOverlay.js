@@ -16,14 +16,14 @@ export function drawTitleOverlay() {
   ctx.fillText(`★ ЛУЧШИЙ РЕКОРД: ${highScore} ★`, GAME_W / 2, 132);
 
   ctx.fillStyle = out; ctx.font = '900 32px "Quicksand", sans-serif';
-  ctx.fillText('КОТИК И БАННЫЙ ДЕНЬ', GAME_W / 2, 188);
+  ctx.fillText('ПОРА КУПАТЬСЯ!', GAME_W / 2, 188);
 
   drawCuteCat(GAME_W / 2 - 30, 212, 'right', 'stand', frameCount, 1.15, 1.15, false);
   drawCuteDuck(GAME_W / 2 + 52, 230, 'left', frameCount);
 
   ctx.fillStyle = '#4a4359'; ctx.font = '600 16px "Quicksand", sans-serif';
   [
-    'Сегодня в лесу большой банный день!',
+    'Сегодня в лесу большой купальный день!',
     'Тёплая водичка с пушистой пеной и уточками',
     'собирает всех друзей на весёлое купание —',
     'крабики, лягушата и енотики уже плещутся там!',
