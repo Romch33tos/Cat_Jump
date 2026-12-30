@@ -91,7 +91,7 @@ export function update() {
     if (t >= 1) {
       Object.assign(cat, { isJumping: false, x: cat.targetX, y: cat.targetY, col: cat.targetCol, level: cat.targetLevel, squashTimer: 8 });
       setScore(cat.level);
-      if (score > highScore) setHighScore(score);
+      if (score > highScore) { setHighScore(score); saveHighScore(score); }
       checkCollisions();
       if (cat.slowTimer === 0) { audio.playLand(); spawnParticles(cat.x + 30, cat.y + cat.h, ['#fff'], 4, 0.4); }
       if (recordFlag && !recordFlag.collected && recordFlag.lvl === cat.level && recordFlag.col === cat.col) {
@@ -116,7 +116,7 @@ export function update() {
 
   if (hasStartedClimbing && cat.y + cat.h >= water.y + 4) {
     cat.y = water.y - 12;
-    if (score > highScore) { setHighScore(score); saveHighScore(highScore); }
+    if (score > highScore) { setHighScore(score); saveHighScore(score); }
     setGameState(STATE.BATH_ANIM); setBathAnimTimer(76); cat.splashX = cat.x; audio.playSplash();
     spawnParticles(cat.x + 30, water.y, ['#fff', '#74c0fc', '#d0ebff'], 24, 1.4);
     return;
