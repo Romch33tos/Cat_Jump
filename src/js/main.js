@@ -1,4 +1,3 @@
-import { STATE, STEP_Y } from './core/constants.js';
 import { highScore } from './game/state.js';
 import { generateLevel } from './game/levelGenerator.js';
 import { update } from './game/physics.js';
@@ -11,8 +10,6 @@ function boot() {
     console.error('Canvas #gameCanvas не найден');
     return;
   }
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const rect = canvas.getBoundingClientRect();
   canvas.width = 540;
   canvas.height = 960;
   canvas.style.width = '100%';
