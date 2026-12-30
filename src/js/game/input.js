@@ -1,12 +1,13 @@
-import { GAME_W, STATE, PLAY_BTN_RECT, RESTART_BTN_RECT, COL_X, BEACH_Y } from '../core/constants.js';
+import { GAME_W, GAME_H, STATE, PLAY_BTN_RECT, RESTART_BTN_RECT, COL_X, BEACH_Y, STEP_Y } from '../core/constants.js';
 import { audio } from '../core/audio.js';
 import {
   cat, canvas, gameState, setGameState, levelMap, recordFlag,
   setScore, setCameraY, setBathAnimTimer, setWrongDirectionShake,
   setHasStartedClimbing, setEnemies, setParticles, setFloatingTexts,
-  setRecordFlag, water
+  setRecordFlag, water, highScore, setHighScore
 } from './state.js';
 import { generateLevel } from './levelGenerator.js';
+import { saveHighScore } from '../core/storage.js';
 
 export function startNewRun(skipTitle = true) {
   setScore(0); setCameraY(0); setBathAnimTimer(0); setWrongDirectionShake(0); setHasStartedClimbing(false);
@@ -14,7 +15,7 @@ export function startNewRun(skipTitle = true) {
   water.y = BEACH_Y + 26; water.duckX = 410; water.duckDir = -1;
   Object.assign(cat, { col: 0, level: 0, x: COL_X[0] + 36, y: BEACH_Y - cat.h, dir: 'right', isJumping: false, jumpProgress: 0, squashTimer: 0, slowTimer: 0, stunImmunity: 0 });
   levelMap.clear(); setEnemies([]); setParticles([]); setFloatingTexts([]); setRecordFlag(null);
-  for (let l = 1; l <= Math.max(20, 8); l++) generateLevel(l);
+  for (let l = 1; l <= Math.max(20, highScore + 8); l++) generateLevel(l);
 }
 
 export function togglePause() {
