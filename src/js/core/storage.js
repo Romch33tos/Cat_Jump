@@ -7,3 +7,15 @@ export function loadHighScore() {
 export function saveHighScore(value) {
   try { localStorage.setItem(STORAGE_KEY, String(value)); } catch {}
 }
+
+export function persistHighScoreOnLeave(getScore) {
+  const persist = () => {
+    const v = getScore();
+    if (v > 0) saveHighScore(v);
+  };
+  window.addEventListener('beforeunload', persist);
+  window.addEventListener('pagehide', persist);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') persist();
+  });
+}
