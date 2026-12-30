@@ -1,5 +1,6 @@
 import {
-  GAME_W, GAME_H, STEP_Y, BEACH_Y, STATE, BONK_PHRASES, BATH_PHRASES, COL_X, PLAT_W
+  GAME_W, GAME_H, STEP_Y, BEACH_Y, STATE, BONK_PHRASES, BATH_PHRASES,
+  COL_X, PLAT_W
 } from '../core/constants.js';
 import { audio } from '../core/audio.js';
 import { saveHighScore } from '../core/storage.js';
