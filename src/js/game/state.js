@@ -3,6 +3,7 @@ import { loadHighScore } from '../core/storage.js';
 
 export const canvas = document.getElementById('gameCanvas');
 export const ctx = canvas.getContext('2d');
+
 canvas.width = GAME_W;
 canvas.height = GAME_H;
 ctx.imageSmoothingEnabled = true;
