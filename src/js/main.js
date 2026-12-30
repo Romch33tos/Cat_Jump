@@ -3,6 +3,7 @@ import { generateLevel } from './game/levelGenerator.js';
 import { update } from './game/physics.js';
 import { draw } from './game/renderer.js';
 import { initInput, startNewRun } from './game/input.js';
+import { persistHighScoreOnLeave } from './core/storage.js';
 
 function boot() {
   const canvas = document.getElementById('gameCanvas');
@@ -18,6 +19,9 @@ function boot() {
   startNewRun(false);
   for (let l = 1; l <= Math.max(20, highScore + 8); l++) generateLevel(l);
   initInput();
+  persistHighScoreOnLeave(() => {
+    try { return parseInt(localStorage.getItem('cozy_cat_jump_hi_v6') || '0', 10) || 0; } catch { return 0; }
+  });
 
   let lastTime = 0, acc = 0;
   function loop(ts) {
